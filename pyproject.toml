@@ -1,0 +1,49 @@
+[tool.poetry]
+name = "lead-capture"
+version = "0.1.0"
+description = "Multi-tenant SaaS platform for lead generation and client management"
+authors = ["Your Name <you@example.com>"]
+
+[tool.black]
+line-length = 100
+target-version = ['py311']
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+check_untyped_defs = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+strict_optional = true
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = [
+    "sqlmodel.*",
+    "sqlalchemy.*",
+    "passlib.*",
+    "python_jose.*",
+    "pydantic_settings.*",
+]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+ignore = ["E501", "E712"]  # E501: line too long (handled by formatter), E712: allow == True/False for SQLAlchemy
+
+[tool.ruff.lint.per-file-ignores]
+"app/services/*.py" = ["E712"]  # SQLAlchemy boolean comparisons
+"app/core/dependencies.py" = ["E712"]  # SQLAlchemy boolean comparisons
